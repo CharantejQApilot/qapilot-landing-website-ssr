@@ -13,6 +13,7 @@ import {
 } from "@/lib/constants";
 import AttributionTracker from "@/components/AttributionTracker";
 import ClarityTracker from "@/components/ClarityTracker";
+import PostHogTracker from "@/components/PostHogTracker";
 
 const HubSpotFormDialog = dynamic(() => import("@/components/HubSpotFormDialog"), {
   ssr: false,
@@ -66,6 +67,7 @@ export default function Providers({
         <Suspense fallback={null}>
           <AttributionTracker />
           <ClarityTracker />
+          <PostHogTracker />
         </Suspense>
       ) : null}
       <TooltipProvider>
