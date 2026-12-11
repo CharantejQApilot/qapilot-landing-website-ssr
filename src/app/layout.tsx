@@ -4,6 +4,8 @@ import { defaultOpenGraphImage } from "@/lib/seo";
 import { rootSchemaGraphJsonLd } from "@/lib/root-jsonld";
 import {
   CLARITY_PROJECT_ID,
+  POSTHOG_API_HOST,
+  POSTHOG_PROJECT_TOKEN,
   GA4_MEASUREMENT_ID,
   GOOGLE_ADS_ID,
   GTM_CONTAINER_ID,
@@ -128,7 +130,7 @@ export default function RootLayout({
                 __html: JSON.stringify(rootSchemaGraphJsonLd),
               }}
             />
-            {/* Google Ads starts here, before first paint. GA4 loads on idle after load. Other tags wait for a click or 5s. */}
+            {/* Google Ads starts here, before first paint. GA4 loads on idle after load. Clarity, PostHog, and the other tags wait for a click or 5s. */}
             <script
               dangerouslySetInnerHTML={{
                 __html: deferredMarketingScriptsHtml({
@@ -139,6 +141,8 @@ export default function RootLayout({
                   reb2bKey: REB2B_SCRIPT_KEY,
                   factorsToken: FACTORS_AI_TOKEN,
                   clarityId: CLARITY_PROJECT_ID,
+                  posthogKey: POSTHOG_PROJECT_TOKEN,
+                  posthogHost: POSTHOG_API_HOST,
                 }),
               }}
             />

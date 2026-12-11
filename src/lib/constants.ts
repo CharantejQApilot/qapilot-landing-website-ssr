@@ -95,3 +95,10 @@ export const FACTORS_AI_TOKEN = "1ot6jei3yz5lmaqbl9byqb2pqlr4qkia";
 
 /** Microsoft Clarity project ID (session recordings, heatmaps, behavior analytics). */
 export const CLARITY_PROJECT_ID = "wk5mdaaot4";
+
+/** PostHog project token (EU). Public write key, same project as the product app. */
+export const POSTHOG_PROJECT_TOKEN =
+  "phc_AXABaJtCR83qWFEY975pdhHv6szSGSGJRn7mGtytZXZa";
+
+/** PostHog ingest host. The snippet loads array.js from the matching assets host. */
+export const POSTHOG_API_HOST = "https://eu.i.posthog.com";

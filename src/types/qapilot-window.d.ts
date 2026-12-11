@@ -8,6 +8,10 @@ declare global {
     __qapilotAttributionPayload?: Record<string, string>;
     /** Microsoft Clarity behavior analytics API */
     clarity?: (...args: unknown[]) => void;
+    /** PostHog stub or loaded client. Same deferred load as Clarity. */
+    posthog?: {
+      register?: (props: Record<string, string>) => void;
+    };
   }
 }
 
