@@ -1,17 +1,23 @@
 "use client";
 
 import type { ReactNode } from "react";
+import {
+  summariseAssistantHref,
+  type SummariseAssistantId,
+} from "@/lib/summarise-with-ai";
 
 type SummariseAssistantButtonProps = {
-  href: string;
+  assistantId: SummariseAssistantId;
+  prompt: string;
   label: string;
   className?: string;
   children: ReactNode;
 };
 
-/** Opens the assistant URL on click so crawlers do not fetch bot-blocked hosts. */
+/** Opens the assistant URL on click so the document has no crawlable href. */
 export function SummariseAssistantButton({
-  href,
+  assistantId,
+  prompt,
   label,
   className,
   children,
@@ -22,7 +28,11 @@ export function SummariseAssistantButton({
       aria-label={label}
       className={className}
       onClick={() => {
-        window.open(href, "_blank", "noopener,noreferrer");
+        window.open(
+          summariseAssistantHref(assistantId, prompt),
+          "_blank",
+          "noopener,noreferrer",
+        );
       }}
     >
       {children}

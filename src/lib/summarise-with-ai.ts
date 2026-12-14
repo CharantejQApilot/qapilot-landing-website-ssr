@@ -8,11 +8,10 @@ export type SummariseAssistantId =
   | "google-ai"
   | "claude";
 
-export type SummariseAssistantLink = {
+export type SummariseAssistantChoice = {
   id: SummariseAssistantId;
   label: string;
   shortName: string;
-  href: string;
   iconSrc?: string;
 };
 
@@ -37,45 +36,54 @@ function simpleIcon(slug: string, tone: SummariseIconTone): string {
   return `https://cdn.simpleicons.org/${slug}/${color}`;
 }
 
-export function buildSummariseAssistantLinks(
+/** Built on click so the page HTML does not contain a crawlable assistant URL. */
+export function summariseAssistantHref(
+  id: SummariseAssistantId,
   prompt: string,
-  options?: { iconTone?: SummariseIconTone },
-): SummariseAssistantLink[] {
-  const iconTone = options?.iconTone ?? "on-light";
+): string {
   const encodedPrompt = encodeURIComponent(prompt);
-  const googleAiSearchSummariseHref = `https://www.google.com/search?${new URLSearchParams(
-    {
-      q: prompt,
-      udm: "50",
-    },
-  ).toString()}`;
+  switch (id) {
+    case "chatgpt":
+      return `https://chatgpt.com/?q=${encodedPrompt}`;
+    case "perplexity":
+      return `https://www.perplexity.ai/search?q=${encodedPrompt}`;
+    case "google-ai":
+      return `https://www.google.com/search?${new URLSearchParams({
+        q: prompt,
+        udm: "50",
+      }).toString()}`;
+    case "claude":
+      return `https://claude.ai/new?q=${encodedPrompt}`;
+  }
+}
 
+/** Labels and icons only. The assistant URL is built in the click handler. */
+export function summariseAssistantChoices(options?: {
+  iconTone?: SummariseIconTone;
+}): SummariseAssistantChoice[] {
+  const iconTone = options?.iconTone ?? "on-light";
   return [
     {
       id: "chatgpt",
       label: "Open this prompt in ChatGPT",
       shortName: "ChatGPT",
-      href: `https://chatgpt.com/?q=${encodedPrompt}`,
     },
     {
       id: "perplexity",
       label: "Open this prompt in Perplexity",
       shortName: "Perplexity",
-      href: `https://www.perplexity.ai/search?q=${encodedPrompt}`,
       iconSrc: simpleIcon("perplexity", iconTone),
     },
     {
       id: "google-ai",
       label: "Open this prompt in Google AI Mode (Search)",
       shortName: "Google AI",
-      href: googleAiSearchSummariseHref,
       iconSrc: simpleIcon("google", iconTone),
     },
     {
       id: "claude",
       label: "Open this prompt in Claude",
       shortName: "Claude",
-      href: `https://claude.ai/new?q=${encodedPrompt}`,
       iconSrc: simpleIcon("anthropic", iconTone),
     },
   ];

@@ -1,15 +1,13 @@
 import {
   SUMMARISE_QAPILOT_SITE_PROMPT,
-  buildSummariseAssistantLinks,
+  summariseAssistantChoices,
 } from "@/lib/summarise-with-ai";
 import { cn } from "@/lib/utils";
 import { OpenAIIcon } from "@/components/summarise-with-ai/OpenAIIcon";
 import { SummariseAssistantButton } from "@/components/summarise-with-ai/SummariseAssistantButton";
 import { floatingRailButtonClass, floatingRailShellLeftClass } from "@/components/floating/floating-rail-styles";
 
-const assistants = buildSummariseAssistantLinks(SUMMARISE_QAPILOT_SITE_PROMPT, {
-  iconTone: "on-dark",
-});
+const assistants = summariseAssistantChoices({ iconTone: "on-dark" });
 
 export function FloatingSummariseRail() {
   return (
@@ -20,7 +18,8 @@ export function FloatingSummariseRail() {
       {assistants.map((assistant) => (
         <SummariseAssistantButton
           key={assistant.id}
-          href={assistant.href}
+          assistantId={assistant.id}
+          prompt={SUMMARISE_QAPILOT_SITE_PROMPT}
           label={assistant.label}
           className={floatingRailButtonClass}
         >
