@@ -7,8 +7,6 @@
 export const BLOG_SHORT_TO_CMS: Record<string, string> = {
   "image-recognition-self-healing-tests":
     "leveraging-image-recognition-for-robust-and-self-healing-test-automation-with-qapilot",
-  "parallel-mobile-app-testing":
-    "beyond-sequential-testing-accelerate-your-mobile-app-testing-with-parallel-execution",
 };
 
 /**
@@ -17,6 +15,9 @@ export const BLOG_SHORT_TO_CMS: Record<string, string> = {
  */
 export const RETIRED_BLOG_SLUGS: Record<string, string> = {
   "best-browserstack-alternatives-2026": "browserstack-alternatives-2026",
+  "parallel-mobile-app-testing": "what-is-parallel-testing",
+  "beyond-sequential-testing-accelerate-your-mobile-app-testing-with-parallel-execution":
+    "what-is-parallel-testing",
 };
 
 /** short slug → CMS slug */

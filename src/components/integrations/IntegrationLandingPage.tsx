@@ -139,6 +139,18 @@ export function IntegrationLandingPage({ tool }: { tool: IntegrationTool }) {
                 items={tool.worthKnowing}
                 label={`${tool.name} notes`}
               />
+              {tool.relatedLink ? (
+                <p className="mt-6 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {tool.relatedLink.lead}{" "}
+                  <Link
+                    href={tool.relatedLink.href}
+                    className="font-semibold text-primary hover:underline"
+                  >
+                    {tool.relatedLink.label}
+                  </Link>
+                  .
+                </p>
+              ) : null}
             </div>
           </div>
         </MarketingSection>

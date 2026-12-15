@@ -15,6 +15,7 @@ export type IntegrationTool = {
   inPractice: readonly string[];
   /** Extra context that doesn't fit a highlight card */
   worthKnowing: readonly string[];
+  relatedLink?: { href: string; label: string; lead: string };
 };
 
 export const INTEGRATION_TOOLS: readonly IntegrationTool[] = [
@@ -44,6 +45,11 @@ export const INTEGRATION_TOOLS: readonly IntegrationTool[] = [
       "This is a split of labor, not a rip-and-replace. Keep BrowserStack for scale; keep QApilot for what to run and how it stays current.",
       "Works for teams that already gate releases on BrowserStack results and want less script upkeep underneath.",
     ],
+    relatedLink: {
+      href: `${PATHS.BLOGS}/what-is-parallel-testing#where-do-device-clouds-fit-in-parallel-testing`,
+      label: "run tests in parallel on BrowserStack devices",
+      lead: "See how to",
+    },
   },
   {
     slug: "lambdatest",
@@ -98,6 +104,11 @@ export const INTEGRATION_TOOLS: readonly IntegrationTool[] = [
       "You are not throwing away Sauce Labs work. You are feeding it fresher, lower-maintenance coverage.",
       "Best when release managers already trust Sauce Labs as the execution layer.",
     ],
+    relatedLink: {
+      href: `${PATHS.BLOGS}/what-is-parallel-testing#where-do-device-clouds-fit-in-parallel-testing`,
+      label: "parallel testing on Sauce Labs devices",
+      lead: "See",
+    },
   },
   {
     slug: "testrail",

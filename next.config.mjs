@@ -179,7 +179,17 @@ const nextConfig = {
       {
         source:
           "/blogs/beyond-sequential-testing-accelerate-your-mobile-app-testing-with-parallel-execution",
-        destination: "/blogs/parallel-mobile-app-testing",
+        destination: "/blogs/what-is-parallel-testing",
+        permanent: true,
+      },
+      {
+        source: "/blogs/parallel-mobile-app-testing",
+        destination: "/blogs/what-is-parallel-testing",
+        permanent: true,
+      },
+      {
+        source: "/qa-guide/parallel-testing-mobile-apps",
+        destination: "/blogs/what-is-parallel-testing",
         permanent: true,
       },
       {
@@ -187,6 +197,12 @@ const nextConfig = {
         destination: "/blogs/browserstack-alternatives-2026",
         permanent: true,
       },
+      // B1-M7: uncomment only after the four-week check on "browserstack alternatives".
+      // {
+      //   source: "/blogs/browserstack-alternative-mobile-ai-testing",
+      //   destination: "/blogs/browserstack-alternatives-2026",
+      //   permanent: true,
+      // },
       {
         source:
           "/news/qapilot-s-gold-sponsorship-speaker-session-and-community-engagement-at-qe-conclave-2025",

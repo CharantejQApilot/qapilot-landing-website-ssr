@@ -3,29 +3,22 @@ import { AlternativeLandingPage } from "@/components/alternatives/AlternativeLan
 import { SITE_BASE_URL } from "@/lib/constants";
 import { PATHS } from "@/lib/routes";
 import { defaultOpenGraphImage } from "@/lib/seo";
-import { formatPageTitle } from "@/lib/page-title";
 import { COMPARE_FAQS } from "@/lib/compare-faqs";
 
 const path = PATHS.ALTERNATIVES_BROWSERSTACK;
 const canonicalUrl = `${SITE_BASE_URL}${path}`;
 
-const PAGE_TITLE = formatPageTitle(
-  "BrowserStack Alternatives for Mobile Testing",
-);
-const PAGE_TITLE_TEXT = PAGE_TITLE.absolute;
+const PAGE_TITLE_TEXT =
+  "QApilot vs BrowserStack for Mobile Test Automation | QApilot";
+const PAGE_TITLE = { absolute: PAGE_TITLE_TEXT };
 const PAGE_DESCRIPTION =
-  "BrowserStack alternatives for mobile teams: QApilot adds autonomous test generation, self-healing, and release readiness on top of a device cloud. Book a demo.";
+  "QApilot vs BrowserStack: how autonomous test generation and self-healing run on BrowserStack devices, and when mobile teams use both.";
 
 const config = {
   path,
   competitorName: "BrowserStack",
   eyebrow: "BrowserStack Alternatives",
-  h1: (
-    <>
-      <span className="text-primary">BrowserStack Alternatives</span> for
-      Autonomous Mobile Testing
-    </>
-  ),
+  h1: "QApilot and BrowserStack Compared for Mobile QA",
   lead: "BrowserStack gives you devices and browsers in the cloud. QApilot gives you autonomous coverage. On WIO, that coverage is 11,025 nightly steps at 89.3% step success.",
   competitorSubtitle: "Device Cloud & Execution",
   competitorBody:
@@ -105,7 +98,7 @@ const config = {
   },
   furtherReading: {
     href: `${PATHS.BLOGS}/browserstack-alternatives-2026`,
-    label: "BrowserStack alternatives in 2026",
+    label: "the full list of BrowserStack alternatives",
     lead: "This page is the product comparison. For the longer write-up, read",
   },
 } as const;
@@ -125,7 +118,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BrowserStack Alternatives. QApilot",
+    title: PAGE_TITLE_TEXT,
     description: PAGE_DESCRIPTION,
     images: [
       { url: defaultOpenGraphImage.url, alt: defaultOpenGraphImage.alt },

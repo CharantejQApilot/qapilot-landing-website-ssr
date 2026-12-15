@@ -53,11 +53,11 @@ Deno.serve(async (req) => {
     const BLOG_CMS_TO_SHORT: Record<string, string> = {
       'leveraging-image-recognition-for-robust-and-self-healing-test-automation-with-qapilot':
         'image-recognition-self-healing-tests',
-      'beyond-sequential-testing-accelerate-your-mobile-app-testing-with-parallel-execution':
-        'parallel-mobile-app-testing',
     }
     const RETIRED_BLOG_SLUGS = new Set([
       'best-browserstack-alternatives-2026',
+      'parallel-mobile-app-testing',
+      'beyond-sequential-testing-accelerate-your-mobile-app-testing-with-parallel-execution',
     ])
 
     // Generate XML sitemap with image and video extensions

@@ -15,31 +15,28 @@ import { MarketingPageShell } from "@/components/marketing";
 const canonicalUrl = `${SITE_BASE_URL}${PATHS.ENTERPRISE}`;
 const ogImage = openGraphImageForPath(PATHS.ENTERPRISE);
 
-const PAGE_TITLE = formatPageTitle(
-  "Enterprise Mobile Testing. Scale QA Automation",
-);
+const PAGE_TITLE = formatPageTitle("Enterprise Mobile Test Automation");
 const PAGE_TITLE_TEXT = PAGE_TITLE.absolute;
+const PAGE_DESCRIPTION =
+  "Mobile test automation for enterprise iOS, Android and Flutter apps: autonomous coverage, self-healing runs on your device cloud, release reports.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
-  description:
-    "Enterprise-grade mobile testing automation trusted by Fortune 500 companies. Scale your QA process with AI-powered testing for iOS and Android apps.",
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: canonicalUrl },
   openGraph: {
     type: "website",
     url: canonicalUrl,
     title: PAGE_TITLE_TEXT,
-    description:
-      "Scale mobile QA with AI-powered testing for iOS and Android. Built for enterprise teams.",
+    description: PAGE_DESCRIPTION,
     siteName: "QApilot",
     locale: "en_US",
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enterprise Mobile Testing Solutions | QApilot",
-    description:
-      "Enterprise-grade mobile testing automation for iOS and Android at scale.",
+    title: PAGE_TITLE_TEXT,
+    description: PAGE_DESCRIPTION,
     images: [{ url: ogImage.url, alt: ogImage.alt }],
   },
 };

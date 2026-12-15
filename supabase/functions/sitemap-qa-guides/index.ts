@@ -64,6 +64,7 @@ Deno.serve(async (req) => {
             : "";
 
           // Prefer live slug path — stale url_path rows still 404 after renames.
+          if (guide.slug === "parallel-testing-mobile-apps") return "";
           const path = `/qa-guide/${guide.slug}`;
 
           return `  <url>
