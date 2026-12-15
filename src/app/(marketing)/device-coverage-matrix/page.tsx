@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import DeviceCoverageAdvisor from "@/components/DeviceCoverageAdvisor";
 import { DeviceCoverageMatrixHero } from "@/components/device-coverage-matrix/DeviceCoverageMatrixHero";
 import { EventExploreQApilotSection } from "@/components/events/EventExploreQApilotSection";
@@ -136,6 +137,16 @@ export default function DeviceCoverageMatrixPage() {
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
               The result is a recommended device set. It is a planning output,
               not a pass or fail report from a test run.
+            </p>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              See{" "}
+              <Link
+                href={`${PATHS.BLOGS}/what-is-parallel-testing#parallel-test-automation-for-mobile-apps`}
+                className="font-semibold text-primary hover:underline"
+              >
+                how to run that matrix in parallel
+              </Link>
+              .
             </p>
           </section>
           <DeviceCoverageAdvisor />

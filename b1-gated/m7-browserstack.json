@@ -1,0 +1,39 @@
+{
+  "item": "B1-M7",
+  "do_not_apply_until": "Four weeks after B1-M6 is fully live, the page's position for \"browserstack alternatives\" has not dropped by more than 2 places and weekly clicks are not lower. XeoRank runs that check. If it dropped, revert the B1-M6 title first.",
+  "page": "/blogs/browserstack-alternatives-2026",
+  "body_file": "b1-gated/browserstack-alternatives-full.md",
+  "brief_id": "21eda706-0cd0-4a45-87bc-0131c6246423",
+  "h1_already_live_from_m6": "BrowserStack Alternatives in 2026: 18 Options by the Problem You Need Fixed",
+  "replace_body_with": "the full draft, including the six sections left out of B1-M6",
+  "schema": "Add FAQPage from the six faq items. Article and BreadcrumbList stay.",
+  "redirect_prepared_but_commented_in": "next.config.mjs",
+  "redirect": {
+    "source": "/blogs/browserstack-alternative-mobile-ai-testing",
+    "destination": "/blogs/browserstack-alternatives-2026",
+    "permanent": true
+  },
+  "links_after_the_check": [
+    {
+      "page": "/alternatives/browserstack",
+      "anchor": "the full list of BrowserStack alternatives",
+      "note": "already added in B1-M2a"
+    },
+    {
+      "page": "/integrations/browserstack",
+      "anchor": "BrowserStack alternatives, and where QApilot fits",
+      "href": "/blogs/browserstack-alternatives-2026"
+    },
+    {
+      "page": "/blogs/sauce-labs-alternative-autonomous-mobile-testing",
+      "anchor": "BrowserStack alternatives",
+      "href": "/blogs/browserstack-alternatives-2026"
+    },
+    {
+      "page": "/blogs/mobile-test-automation-tools-2026",
+      "anchor": "BrowserStack alternatives compared",
+      "href": "/blogs/browserstack-alternatives-2026"
+    }
+  ],
+  "price_recheck_if_shipping_after": "2027-01-10"
+}

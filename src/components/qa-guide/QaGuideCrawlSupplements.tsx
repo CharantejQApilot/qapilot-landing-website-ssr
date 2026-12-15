@@ -19,6 +19,14 @@ const RELATED_GUIDE: Record<string, { href: string; text: string }> = {
   },
 };
 
+const PARALLEL_LINK: Record<string, { href: string; label: string; lead: string }> = {
+  "multiple-device-testing-mobile-apps": {
+    href: `${PATHS.BLOGS}/what-is-parallel-testing`,
+    label: "parallel testing",
+    lead: "For how those devices run together, read",
+  },
+};
+
 const NEXT_STEP: Record<string, string> = {
   "api-automation-testing-tool-guide":
     "Next step: use the comparison in this guide to pick the API checks you need, then book a demo to run one mobile flow that depends on those APIs.",
@@ -44,10 +52,20 @@ export function QaGuideCrawlSupplements({ slug }: { slug: string }) {
   const related = RELATED_GUIDE[slug];
   const further = FURTHER_READING[slug];
   const nextStep = NEXT_STEP[slug];
-  if (!GUIDE_SLUGS.has(slug) && !related && !nextStep) return null;
+  const parallel = PARALLEL_LINK[slug];
+  if (!GUIDE_SLUGS.has(slug) && !related && !nextStep && !parallel) return null;
 
   return (
     <div className="mt-10 border-t border-border pt-8">
+      {parallel ? (
+        <p className="mb-6 text-base leading-relaxed text-foreground/90 md:text-lg">
+          {parallel.lead}{" "}
+          <Link href={parallel.href} className="font-semibold text-primary hover:underline">
+            {parallel.label}
+          </Link>
+          .
+        </p>
+      ) : null}
       {nextStep ? (
         <p className="mb-6 text-base leading-relaxed text-foreground/90 md:text-lg">
           {nextStep}
