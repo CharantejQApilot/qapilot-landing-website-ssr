@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { MarketingLedger, MarketingLedgerCell } from "@/components/marketing/MarketingLedger";
 import { MarketingSectionHeader } from "@/components/marketing/MarketingSectionHeader";
+import { PATHS } from "@/lib/routes";
 
 const ROWS: { before: string; after: ReactNode }[] = [
   {
@@ -84,6 +86,16 @@ export function FlutterTestingOutcomesSection() {
             </MarketingLedgerCell>
           ))}
         </MarketingLedger>
+        <p className="mt-10 max-w-3xl text-base leading-relaxed text-muted-foreground md:mt-12 md:text-lg">
+          See where QApilot sits among{" "}
+          <Link
+            href={`${PATHS.BLOGS}/mobile-test-automation-tools-2026`}
+            className="font-semibold text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+          >
+            mobile app testing tools for Flutter teams
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

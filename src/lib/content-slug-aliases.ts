@@ -15,6 +15,8 @@ export const BLOG_SHORT_TO_CMS: Record<string, string> = {
  */
 export const RETIRED_BLOG_SLUGS: Record<string, string> = {
   "best-browserstack-alternatives-2026": "browserstack-alternatives-2026",
+  "mobile-testing-tools": "mobile-test-automation-tools-2026",
+  "automated-qa-testing-software-mobile": "mobile-test-automation-tools-2026",
   "parallel-mobile-app-testing": "what-is-parallel-testing",
   "beyond-sequential-testing-accelerate-your-mobile-app-testing-with-parallel-execution":
     "what-is-parallel-testing",

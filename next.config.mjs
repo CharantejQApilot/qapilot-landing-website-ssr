@@ -197,6 +197,16 @@ const nextConfig = {
         destination: "/blogs/browserstack-alternatives-2026",
         permanent: true,
       },
+      {
+        source: "/blogs/mobile-testing-tools",
+        destination: "/blogs/mobile-test-automation-tools-2026",
+        permanent: true,
+      },
+      {
+        source: "/blogs/automated-qa-testing-software-mobile",
+        destination: "/blogs/mobile-test-automation-tools-2026",
+        permanent: true,
+      },
       // B1-M7: uncomment only after the four-week check on "browserstack alternatives".
       // {
       //   source: "/blogs/browserstack-alternative-mobile-ai-testing",

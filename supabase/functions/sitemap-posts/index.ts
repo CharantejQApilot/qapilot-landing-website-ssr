@@ -56,6 +56,8 @@ Deno.serve(async (req) => {
     }
     const RETIRED_BLOG_SLUGS = new Set([
       'best-browserstack-alternatives-2026',
+      'mobile-testing-tools',
+      'automated-qa-testing-software-mobile',
       'parallel-mobile-app-testing',
       'beyond-sequential-testing-accelerate-your-mobile-app-testing-with-parallel-execution',
     ])
