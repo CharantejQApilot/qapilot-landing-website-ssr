@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Fragment } from "react";
+import Link from "next/link";
 import { MarketingSectionHeader } from "@/components/marketing/MarketingSectionHeader";
+import { PATHS } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 type EvolutionStage = {
@@ -159,7 +161,14 @@ export function AutonomousTestingEvolutionSection() {
         <p className="mt-12 w-full text-left text-base leading-relaxed text-foreground/90 md:mt-14 md:text-lg 2xl:text-xl">
           QApilot operates in the autonomous layer. Where testing is no longer
           manually defined, but continuously discovered, generated, and
-          maintained by the system.
+          maintained by the system. Read{" "}
+          <Link
+            href={`${PATHS.BLOGS}/mobile-test-automation-tools-2026`}
+            className="font-semibold text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+          >
+            how QApilot compares with other mobile test automation tools
+          </Link>
+          .
         </p>
       </div>
     </section>
